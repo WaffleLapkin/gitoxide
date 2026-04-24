@@ -33,7 +33,7 @@ pub(crate) mod function {
                 }
                 Box::new(
                     crate::client::blocking_io::file::connect(url.path, options.version, options.trace)
-                        .map_err(|e| Box::new(e) as Box<dyn std::error::Error + Send + Sync>)?,
+                        .map_err(|e| match e {} as Error)?,
                 )
             }
             gix_url::Scheme::Ssh => Box::new({
